@@ -1,0 +1,32 @@
+name: Historical BUY Signal Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  historical-buy-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy
+
+      - name: Generate historical BUY signals
+        run: python historical_buy_signal_test.py
+
+      - name: Upload BUY signal reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-buy-signal-results
+          path: historical_buy_signal_results/
+          if-no-files-found: error
+          retention-days: 7
